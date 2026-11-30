@@ -4,8 +4,31 @@ const form = document.querySelector("#theForm");
 const open_btn = document.querySelector("[data-open-modal]");
 const modal_form = document.querySelector("[data-modal]");
 
+const fTitle = form.querySelector("#title");
+const fAuthor = form.querySelector("#author");
+const fPages = form.querySelector("#pages");
+
+const fields = [fTitle,fAuthor,fPages];
+
+function validateField(field){
+    // Clear previous custom validation errors
+    field.setCustomValidity("");
+
+    if (field.validity.valueMissing) {
+        field.setCustomValidity(`${field.name} is required`);
+        return false;
+    }
+    return true;
+}
 form.onsubmit = (e) => {
     e.preventDefault();
+    
+    const results = fields.map(validateField);
+
+    if (!results.every(Boolean)) {
+        form.reportValidity();
+        return;
+    }
 
     // Pass the submitted form (event.target) to FormData
     const formData = new FormData(e.target);
